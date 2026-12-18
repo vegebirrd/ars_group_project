@@ -1,6 +1,10 @@
 # How Music Criticism Allocates Public Attention in the Streaming Era
 
-**Who gets noticed after a Pitchfork review?** We follow English Wikipedia pageviews for eight weeks after an album review. **Study 1** asks how praise and criticism predict attention across 4,783 new releases and how the gaps vary by prior popularity and genre. **Study 2** estimates what the Best New Music (BNM) endorsement adds near a score of 8.3 and how quickly that gain fades.
+*Group project for the Advanced Research Seminar, National School of Development, Peking University.*
+
+![Visual summary of the Pitchfork and Wikipedia attention study](assets/teaser.png)
+
+**Who gets noticed after a Pitchfork review?** We follow English Wikipedia pageviews for eight weeks after an album review. **Study 1** asks how positive and negative reviews predict attention across 4,783 new releases and how the gaps vary by prior popularity and genre. **Study 2** estimates what the Best New Music (BNM) endorsement adds near a score of 8.3 and how quickly that gain fades.
 
 ## Key findings
 
@@ -14,7 +18,7 @@
 
 When [attention is scarce](https://gwern.net/doc/design/1971-simon.pdf), an editorial recommendation helps listeners choose whom to look up. We expect more traffic for BNM recipients than for similarly rated albums without the award. [Cabral, Franco and Mitchell (2021)](https://matthewmitchelltoronto.weebly.com/uploads/7/9/2/2/79227464/pitchfork_2021_jie.pdf) study BNM and Last.fm listening. We trace **interest in the artist** and ask how the answer changes with the time window and the measure of attention.
 
-Two findings outside music motivate the comparisons. [Merton's Matthew effect](https://pubmed.ncbi.nlm.nih.gov/5634379/) predicts advantages for established names, yet [Azoulay, Stuart and Wang](https://www.nber.org/papers/w18625) find larger citation gains for lower-status scientists after an award. A new signal may be especially informative about little-known artists. [Berger, Sorensen and Rasmussen](https://www.gsb.stanford.edu/faculty-research/publications/positive-effects-negative-publicity-when-negative-reviews-increase) find that negative reviews raised sales of books by little-known authors. If curiosity works similarly here, harsh reviews should predict more visits than middling ones.
+Two findings outside music motivate the comparisons. [Merton's Matthew effect](https://pubmed.ncbi.nlm.nih.gov/5634379/) predicts advantages for established names, yet [Azoulay, Stuart and Wang](https://www.nber.org/papers/w18625) find larger citation gains for lower-status scientists after an award. A new signal may be especially informative about little-known artists. [Berger, Sorensen and Rasmussen](https://www.gsb.stanford.edu/faculty-research/publications/positive-effects-negative-publicity-when-negative-reviews-increase) find that negative reviews raised sales of books by little-known authors. If curiosity works similarly here, negative reviews should predict more visits than middling ones.
 
 ## Data and measurement
 
@@ -34,11 +38,11 @@ Day 0 is publication day. Each interval includes both endpoints. Write V for mea
 
 **Change over time** uses `y_persistence = y_long − y_short` within a review. **Extra daily views** use `abs_short = week 1 mean − baseline mean`. We require 80% daily coverage in each window and 90% for prior popularity. One review lacks sufficient coverage in weeks 2–4, leaving 4,782 observations in Study 1 and 1,342 in the main Study 2 regression for that window.
 
-## Study 1 · Praise and criticism across artists and genres
+## Study 1 · Positive and negative reviews across artists and genres
 
 **Model and assumptions.** For each window, OLS compares each score band with (5, 7], controlling for log baseline views, the pre-trend, year fixed effects and genre fixed effects. Bands have distinct intercepts and common control slopes. Two extensions use the 4,652 releases with prior popularity data. Finding 1B interacts score bands with prior log views. Finding 1C interacts score bands with genre, including prior log views as an additive control. All observations are reviewed albums. The differences can reflect publicity around the release as well as editorial selection.
 
-### Finding 1A · Praise outpaces harsh criticism
+### Finding 1A · Acclaim outpaces negative reviews
 
 <!-- scores:start -->
 
@@ -50,7 +54,7 @@ Day 0 is publication day. Each interval includes both endpoints. Write V for mea
 
 <!-- scores:end -->
 
-The first three estimates in each row measure differences in log growth with artist-clustered standard errors in parentheses. Comparing the two extremes directly, week 1 growth is **0.970 log points higher** for acclaimed albums than for harshly reviewed ones (SE 0.091, p < 0.001). This contrast uses a refitted reference group so its standard error accounts for covariance. The last column measures Billboard 200 presence in percentage points on chart dates 14–70 days after publication, controlling for chart presence on days −56 to −7. Scores above 8.5 predict a 22.6 percentage point higher probability of charting. For harsh reviews (≤5), the week 1 difference is small and imprecise (p = 0.246), with little evidence of a popularity interaction (p = 0.775).
+The first three estimates in each row measure differences in log growth with artist-clustered standard errors in parentheses. Comparing the two extremes directly, week 1 growth is **0.970 log points higher** for acclaimed albums than for negatively reviewed ones (SE 0.091, p < 0.001). This contrast uses a refitted reference group so its standard error accounts for covariance. The last column measures Billboard 200 presence in percentage points on chart dates 14–70 days after publication, controlling for chart presence on days −56 to −7. Scores above 8.5 predict a 22.6 percentage point higher probability of charting. For negative reviews (≤5), the week 1 difference is small and imprecise (p = 0.246), with little evidence of a popularity interaction (p = 0.775).
 
 ### Finding 1B · Who gains depends on the measure
 
@@ -75,7 +79,7 @@ We estimate genre-specific differences from (5, 7] in one model. The genre comes
 
 <!-- genres:start -->
 
-| Genre | Reviews | N ≤5 | Harsh gap (SE) | N >8.5 | Acclaim gap (SE) |
+| Genre | Reviews | N ≤5 | Negative gap (SE) | N >8.5 | Acclaim gap (SE) |
 |---|---:|---:|---:|---:|---:|
 | Rock | 1,722 | 56 | +0.110 (0.068) | 40 | +0.921 (0.142) |
 | Hip-Hop | 782 | 50 | +0.015 (0.091) | 11 | +1.058 (0.212) |
@@ -87,13 +91,13 @@ We estimate genre-specific differences from (5, 7] in one model. The genre comes
 
 <!-- genres:end -->
 
-**Rock, Hip-Hop and Pop/R&B** show similar acclaim gaps, ranging from 0.92 to 1.07 log points. Joint tests of equality across these three yield p = 0.729 for acclaim and p = 0.701 for harsh criticism.
+**Rock, Hip-Hop and Pop/R&B** show similar acclaim gaps, ranging from 0.92 to 1.07 log points. Joint tests of equality across these three yield p = 0.729 for acclaim and p = 0.701 for negative reviews.
 
-Across **all seven** groups, the acclaim gaps differ (joint p < 0.001). Each of the four smaller groups has just 3–8 scores above 8.5. In Electronic, for example, three such reviews cover two artists. The estimates in these cells are sensitive to individual releases. No Jazz review scores 5 or below, so the harsh-review test covers six groups (p = 0.139). A dash marks the unobserved comparison.
+Across **all seven** groups, the acclaim gaps differ (joint p < 0.001). Each of the four smaller groups has just 3–8 scores above 8.5. In Electronic, for example, three such reviews cover two artists. The estimates in these cells are sensitive to individual releases. No Jazz review scores 5 or below, so the negative-review test covers six groups (p = 0.139). A dash marks the unobserved comparison.
 
 The original continuous-score model tests a different question. It allows a separate linear score slope by genre with common quadratic curvature. The joint test across all seven slopes gives p = 0.174. The new band model allows the tails to vary separately.
 
-## Study 2 · Best New Music beyond the score
+## Study 2 · Best New Music endorsement
 
 ### Model and identifying assumptions
 
@@ -135,7 +139,7 @@ The table reports endorsement effects from two-stage least squares over the thre
 
 ## Conclusion and limitations
 
-Praise predicts more growth than harsh criticism, with similar acclaim gaps in the three largest genres. Near the BNM threshold, the estimated endorsement boost peaks in week 1 and declines by weeks 5–8. Across reviews, lesser-known artists grow faster proportionally while established artists add more daily visits.
+Acclaim predicts more growth than negative reviews, with similar acclaim gaps in the three largest genres. Near the BNM threshold, the estimated endorsement boost peaks in week 1 and declines by weeks 5–8. Across reviews, lesser-known artists grow faster proportionally while established artists add more daily visits.
 
 Wikipedia pageviews capture information seeking and can include repeat visits. The available data do not track individual readers or precise release timing. Editors may set ratings and awards together. The local interpretation depends on the assumptions above, the coarse score grid and the handling of release publicity. The study follows eight weeks of pageviews.
 
