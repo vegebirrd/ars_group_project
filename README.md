@@ -166,7 +166,7 @@ SKIP_DOWNLOAD=1 ./run_all.sh              # Reuse processed data
 | File | Role |
 |---|---|
 | [download.py](download.py) · [run_all.sh](run_all.sh) | Data acquisition, caching and pipeline orchestration |
-| [prepare.py](prepare.py) · [Billboard aliases](data/billboard_aliases.csv) | Deduplication, artist mapping, daily panel, window coverage, sample flow and chart matching |
+| [prepare.py](prepare.py) | Deduplication, artist mapping, daily panel, window coverage, sample flow and chart matching |
 | [common.R](common.R) | Shared samples, time labels, score bins and uncertainty helpers |
 | [rq1.R](rq1.R) · [rq2.R](rq2.R) | Study 1, score comparisons, popularity and genre interactions. Outputs use the original rq1 and rq2 prefixes |
 | [identification.R](identification.R) | Study 2, local IV, diagnostics, subgroup tests and matching in `outputs/identification/` |
